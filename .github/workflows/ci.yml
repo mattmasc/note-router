@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Check plugin version metadata
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const read = path => JSON.parse(readFileSync(path, 'utf8'));
+          const manifest = read('manifest.json');
+          const pkg = read('package.json');
+          const versions = read('versions.json');
+          if (pkg.version !== manifest.version || versions[manifest.version] !== manifest.minAppVersion) {
+            throw new Error('package.json, manifest.json, and versions.json must agree on the plugin and minimum Obsidian versions.');
+          }
+          NODE
+      - name: Run tests
+        run: npm test
+      - name: Build plugin
+        run: npm run build

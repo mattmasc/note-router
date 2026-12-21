@@ -1,0 +1,444 @@
+/* Folder suggestions are opened from a modal, so they must stack above it. */
+.suggestion-container.note-router-suggestion-container {
+  z-index: 9999;
+}
+
+.note-router-preview-row {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 0.75em 0;
+}
+
+.note-router-preview-path {
+  overflow-wrap: anywhere;
+}
+
+.note-router-preview-meta,
+.note-router-preview-blocked {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+  margin-top: 0.25em;
+}
+
+.note-router-preview-blocked {
+  color: var(--text-error);
+}
+
+.note-router-settings,
+.note-router-rule-editor {
+  overflow-wrap: anywhere;
+}
+
+.note-router-settings {
+  container-type: inline-size;
+}
+
+.note-router-rule-editor > h2 {
+  margin: 0 0 0.6em;
+}
+
+.note-router-rule-editor > h2 {
+  font-size: calc((var(--font-ui-medium) + var(--font-ui-large)) / 2);
+}
+
+.note-router-settings .note-router-custom-setting {
+  display: block;
+  border: 0;
+  padding: 0;
+}
+
+.note-router-custom-setting > .setting-item-info,
+.note-router-custom-setting > .setting-item-control {
+  display: none;
+}
+
+.note-router-settings-section {
+  margin-block-start: 1em;
+}
+
+.note-router-settings-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding-block: 4px;
+  background: var(--background-primary);
+}
+
+.is-phone .modal.mod-sidebar-layout .note-router-settings-heading {
+  inset-block-start: var(--modal-header-height, 0px);
+}
+
+.is-phone .modal.mod-settings .vertical-tab-content-inner .note-router-settings-heading {
+  background: var(--setting-items-background, var(--background-primary));
+}
+
+.note-router-settings .note-router-section-title {
+  margin: 0;
+  padding: 0;
+}
+
+.note-router-settings .note-router-settings-disclosure {
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.note-router-settings-disclosure::before {
+  content: '';
+  border-inline-start: 5px solid currentColor;
+  border-block: 4px solid transparent;
+}
+
+.note-router-settings-disclosure[aria-expanded='true']::before {
+  transform: rotate(90deg);
+}
+
+.note-router-settings .note-router-settings-heading > .note-router-actions {
+  padding: 0;
+  margin-inline-start: auto;
+}
+
+.note-router-settings-section-content[hidden] {
+  display: none;
+}
+
+.note-router-settings-group .setting-item-control > * {
+  scroll-margin-block-start: 3.5rem;
+}
+
+.is-phone .modal.mod-sidebar-layout .note-router-settings-group .setting-item-control > * {
+  scroll-margin-block-start: calc(var(--modal-header-height, 0px) + 3.5rem);
+}
+
+.note-router-condition > summary,
+.note-router-destination-help > summary {
+  cursor: pointer;
+}
+
+.note-router-settings-section-content > p,
+.note-router-destination-help > p {
+  margin: 0.35em 0 0.65em;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.note-router-settings-group:not(:empty) {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+}
+
+.note-router-settings .setting-item,
+.note-router-rule-editor .setting-item {
+  margin: 0;
+  padding: 6px 10px;
+  min-height: 0;
+}
+
+.note-router-settings .note-router-settings-group > .setting-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.note-router-settings .note-router-settings-group > .setting-item + .setting-item {
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.note-router-settings .setting-item-info,
+.note-router-rule-editor .setting-item-info {
+  min-width: 0;
+}
+
+.note-router-settings .setting-item-control,
+.note-router-rule-editor .setting-item-control {
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.note-router-settings .note-router-rule-row > .setting-item-control {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+}
+
+.note-router-settings .note-router-actions,
+.modal:not(.mod-settings) .note-router-rule-editor .setting-item.note-router-actions {
+  border: 0;
+  background: transparent;
+  padding-inline: 0;
+}
+
+.note-router-actions > .setting-item-info,
+.note-router-condition-action > .setting-item-info,
+.note-router-editor-footer > .setting-item-info,
+.note-router-field-error:empty,
+.note-router-destination-result:empty,
+.note-router-settings .note-router-interval-setting[hidden] {
+  display: none;
+}
+
+.note-router-actions > .setting-item-control,
+.note-router-editor-footer > .setting-item-control {
+  margin-inline-start: auto;
+}
+
+.note-router-settings .note-router-interval-setting {
+  flex-wrap: wrap;
+}
+
+.note-router-field-error {
+  color: var(--text-error);
+  font-size: var(--font-ui-small);
+  overflow-wrap: anywhere;
+  flex-basis: 100%;
+}
+
+.modal.note-router-rule-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(660px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+}
+
+.note-router-rule-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.note-router-rule-editor > h2,
+.note-router-rule-editor > .note-router-editor-footer {
+  flex: none;
+}
+
+.note-router-rule-body {
+  container-type: inline-size;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scroll-padding-block-start: 4rem;
+  padding-inline: 2px 6px;
+}
+
+.modal:not(.mod-settings) .note-router-rule-editor > .setting-item.note-router-editor-footer {
+  border: 0;
+  border-top: 1px solid var(--background-modifier-border);
+  padding-block: 10px 0;
+  margin-top: 4px;
+}
+
+.note-router-editor-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+/* Obsidian applies extra borders and padding to settings rows inside modals. */
+.modal:not(.mod-settings) .note-router-rule-editor .note-router-editor-fields > .setting-item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-items: start;
+  row-gap: 4px;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+}
+
+.note-router-editor-fields > .setting-item > .setting-item-info {
+  grid-row: 1;
+  margin: 0;
+}
+
+.note-router-editor-fields > .setting-item > .setting-item-control {
+  grid-row: 2;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.note-router-editor-fields input[type='text'],
+.note-router-editor-fields select {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.is-phone .modal .note-router-rule-editor .setting-item-control button,
+.is-phone .modal .note-router-conditions-heading .setting-item-control select {
+  width: auto;
+}
+
+.note-router-editor-fields .note-router-field-error {
+  grid-row: 3;
+}
+
+.note-router-destination-tools,
+.note-router-conditions-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.note-router-destination-tools {
+  margin-top: 6px;
+}
+
+.note-router-destination-help {
+  flex: 1 1 180px;
+  font-size: var(--font-ui-small);
+}
+
+.note-router-destination-result {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--font-ui-small);
+}
+
+.note-router-conditions-heading {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  align-items: center;
+  justify-content: space-between;
+  margin-block: 6px;
+  padding-block: 6px;
+  background: var(--modal-background, var(--background-primary));
+}
+
+.modal:not(.mod-settings) .note-router-conditions-heading > .setting-item.note-router-actions {
+  padding: 0;
+  margin-inline-start: auto;
+}
+
+.note-router-conditions-heading > h3 {
+  flex: 1 1 120px;
+  margin: 0;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-semibold);
+}
+
+.note-router-condition-card {
+  --note-router-condition-action-width: 6em;
+  position: relative;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 8px);
+  margin-bottom: 6px;
+}
+
+.note-router-condition > summary {
+  box-sizing: border-box;
+  min-height: 40px;
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+  padding: 9px var(--note-router-condition-action-width) 9px 10px;
+}
+
+.modal:not(.mod-settings) .note-router-rule-editor .setting-item.note-router-condition-action {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 6px;
+  padding: 0;
+  border: 0;
+}
+
+.note-router-condition-action button {
+  max-width: calc(var(--note-router-condition-action-width) - 12px);
+}
+
+.note-router-condition > .note-router-editor-fields {
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 8px 10px;
+}
+
+.note-router-condition-value {
+  grid-column: 1 / -1;
+}
+
+@container (max-width: 430px) {
+  .note-router-editor-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 480px) {
+  .note-router-settings .note-router-rule-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .note-router-settings .note-router-rule-row > .setting-item-control {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .note-router-rule-body {
+    scroll-padding-block-start: 6rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .note-router-modal:not(.note-router-rule-editor) .setting-item {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .note-router-modal:not(.note-router-rule-editor) {
+    overflow-wrap: anywhere;
+  }
+
+  .note-router-modal:not(.note-router-rule-editor) .setting-item-info {
+    min-width: 0;
+  }
+
+  .note-router-modal:not(.note-router-rule-editor) .setting-item-control {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .note-router-modal:not(.note-router-rule-editor) .setting-item-control button {
+    min-height: 44px;
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .note-router-modal:not(.note-router-rule-editor) .setting-item-control input[type='text'] {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (pointer: coarse) {
+  .note-router-condition > summary {
+    min-height: 52px;
+  }
+
+
+  .note-router-settings .setting-item-control button,
+  .note-router-modal .setting-item-control button,
+  .note-router-editor-fields input[type='text'],
+  .note-router-editor-fields select,
+  .note-router-conditions-heading select {
+    min-height: 44px;
+  }
+}
